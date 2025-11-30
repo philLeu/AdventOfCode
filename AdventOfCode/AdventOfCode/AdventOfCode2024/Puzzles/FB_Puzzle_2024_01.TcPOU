@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Puzzle_2024_01" Id="{31303df0-d52d-485e-9ba0-7d892903c87d}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Puzzle_2024_01
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+    _itfFileLoader  : ITF_FileLoader;
+    strFileContent  : STRING(Tc2_System.T_MaxString);
+    iStep           : INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+CASE iStep OF
+    0:
+        _itfFileLoader.strPathName := 'C:\repos\AdventOfCode\InputData\2024\01\locationIDs.txt';
+        // Load file
+        _itfFileLoader.LoadFile();
+        
+        IF NOT _itfFileLoader.xBusy THEN
+            iStep := iStep + 1;
+        END_IF
+
+END_CASE]]></ST>
+    </Implementation>
+    <Method Name="FB_init" Id="{a68563f9-b3e1-4fa9-a05e-0d88550a0c44}">
+      <Declaration><![CDATA[//FB_Init is always available implicitly and it is used primarily for initialization.
+//The return value is not evaluated. For a specific influence, you can also declare the
+//methods explicitly and provide additional code there with the standard initialization
+//code. You can evaluate the return value.
+METHOD FB_Init: BOOL
+VAR_INPUT
+    bInitRetains: BOOL; // TRUE: the retain variables are initialized (reset warm / reset cold)
+    bInCopyCode: BOOL;  // TRUE: the instance will be copied to the copy code afterward (online change) 
+    itfFileLoader   : ITF_FileLoader;  
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_itfFileLoader := itfFileLoader;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

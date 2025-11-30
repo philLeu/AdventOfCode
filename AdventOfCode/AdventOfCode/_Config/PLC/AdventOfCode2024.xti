@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4026.19" ClassName="CNestedPlcProjDef">
+	<Project GUID="{A2BCCCC4-F3C2-4F11-9D1C-94626DE04C4A}" Name="AdventOfCode2024" PrjFilePath="..\..\AdventOfCode2024\AdventOfCode2024.plcproj" TmcFilePath="..\..\AdventOfCode2024\AdventOfCode2024.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
+		<Instance File="AdventOfCode2024 Instance.xti"/>
+	</Project>
+</TcSmItem>

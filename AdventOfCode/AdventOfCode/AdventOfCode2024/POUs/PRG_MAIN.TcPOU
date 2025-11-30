@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="PRG_MAIN" Id="{40c2f480-1f17-4438-acbe-cf58c666fd07}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM PRG_MAIN
+VAR
+    fbFileLoader        : FB_FileLoaderWrapper;
+    fbPuzzle2024_01     : FB_Puzzle_2024_01(fbFileLoader);
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

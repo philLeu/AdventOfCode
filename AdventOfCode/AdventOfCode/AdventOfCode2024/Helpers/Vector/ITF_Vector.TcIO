@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="ITF_Vector" Id="{3a996598-da79-4a31-b430-4687bcb0ccb1}">
+    <Declaration><![CDATA[INTERFACE ITF_Vector
+]]></Declaration>
+    <Method Name="Append" Id="{8f61d828-123d-4f88-a49c-b4ccaa6b9216}">
+      <Declaration><![CDATA[/// Returns TRUE if the insertion was successfull.
+METHOD Append : BOOL
+VAR_INPUT
+    anyInput    : ANY;  //< Input value
+END_VAR
+]]></Declaration>
+    </Method>
+    <Method Name="Clear" Id="{75583231-2b04-4243-8d9c-0fc2245d0dc9}">
+      <Declaration><![CDATA[/// Returns TRUE if all entries were deleted
+METHOD Clear : BOOL
+]]></Declaration>
+    </Method>
+    <Method Name="GetIndexUINT" Id="{9a789d03-6129-406f-938b-a48deab7f747}">
+      <Declaration><![CDATA[/// Returns the value at the defined index.
+METHOD GetIndexUINT : UINT
+VAR_INPUT
+    uiId    :   UINT;   //< Target ID to be retrieved    
+END_VAR
+VAR_OUTPUT
+    xError  : BOOL;     //< Returns TRUE if an error occured.
+END_VAR]]></Declaration>
+    </Method>
+  </Itf>
+</TcPlcObject>

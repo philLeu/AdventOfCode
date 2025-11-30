@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_FileLoaderWrapper" Id="{a74feef7-3da4-4afc-a8a0-f319d4441832}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_FileLoaderWrapper IMPLEMENTS ITF_FileLoader
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+    fbFileLoader    : FB_FileLoad;
+    strReadBuffer   : STRING(Tc2_System.T_MaxString);
+    
+    // Inputs
+    _strNetId       : T_AmsNetId    := '';  // Emtpy for localhost
+    _strPathName    : Tc2_System.T_MaxString   := '';
+    _timTimeout     : TIME          := T#1S;
+    _udiReadLen     : UDINT         := 255;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="LoadFile" Id="{80afd8cb-524a-4d2c-9fe3-1018c0b65570}">
+      <Declaration><![CDATA[METHOD LoadFile : STRING(Tc2_System.T_MaxString)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+fbFileLoader(
+    sNetId      := THIS^.strNetId,
+    sPathName   := THIS^.strPathName,
+    pReadBuff    := ADR(strReadBuffer),
+    cbReadLen   := THIS^.udiReadLen,
+    bExecute    := TRUE,
+    tTimeout    := THIS^.timTimeout);
+    
+LoadFile := strReadBuffer;
+    ]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="strNetId" Id="{2460d6ee-e8df-4492-a70c-b7db16ccf112}">
+      <Declaration><![CDATA[PROPERTY strNetId : T_AmsNetId
+]]></Declaration>
+      <Get Name="Get" Id="{9f84323b-a15b-457d-9272-7361727bd192}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[strNetId := _strNetId;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{bf14391d-769f-499b-8d74-847c3a618700}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_strNetId := strNetId;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="strPathName" Id="{a4cae377-ee1e-4ab8-b07c-bbcd5366f884}">
+      <Declaration><![CDATA[PROPERTY strPathName : T_MaxString
+]]></Declaration>
+      <Get Name="Get" Id="{12f2de7a-fa04-4c62-a39e-ffc5117c5937}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[strPathName := _strPathName;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{bcb33f47-5e3a-4b01-959b-44d238530caa}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_strPathName := strPathName;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="timTimeout" Id="{e70875de-944e-4422-8114-c0e3f1c1dc58}">
+      <Declaration><![CDATA[PROPERTY timTimeout : TIME
+]]></Declaration>
+      <Get Name="Get" Id="{ef505e24-628a-42d5-9c7c-610bc9302132}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[timTimeout := _timTimeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{d32f8ba2-a44a-49b7-b7f6-ce31f3694860}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_timTimeout := timTimeout;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="udiErrorId" Id="{e26ca92c-87aa-45f3-a78a-3e65b968b2f3}">
+      <Declaration><![CDATA[PROPERTY udiErrorId : UDINT
+]]></Declaration>
+      <Get Name="Get" Id="{181d7de5-39d3-4fd4-905c-c0996cc21605}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[udiErrorId := fbFileLoader.nErrId;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="udiReadBytes" Id="{6101dabe-212e-490b-a87c-eaca95360058}">
+      <Declaration><![CDATA[PROPERTY udiReadBytes : UDINT
+]]></Declaration>
+      <Get Name="Get" Id="{9a534f60-2bd6-41cf-ac24-092018ca5a5d}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[udiReadBytes := fbFileLoader.cbRead;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="udiReadLen" Id="{e84d39a5-6f5a-4f5d-813d-a4d703fa4725}">
+      <Declaration><![CDATA[PROPERTY udiReadLen : UDINT
+]]></Declaration>
+      <Get Name="Get" Id="{8746d1af-9a9b-40ad-94c0-53521f470d50}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[udiReadLen := _udiReadLen;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{a7d4c123-337c-4b0b-9c0c-10b9c2e74c22}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_udiReadLen := udiReadLen;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="xBusy" Id="{65a5cd4f-b879-4ea0-8209-89d8315ad308}">
+      <Declaration><![CDATA[PROPERTY xBusy : BOOL
+]]></Declaration>
+      <Get Name="Get" Id="{dbb0048c-f71c-40fb-8135-d7d0fe7027f0}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[xBusy := fbFileLoader.bBusy;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="xError" Id="{01a2494c-f0f8-470d-b6d8-ee05633d97b5}">
+      <Declaration><![CDATA[PROPERTY xError : BOOL
+]]></Declaration>
+      <Get Name="Get" Id="{f1b74d84-793e-40e9-8eab-6466295662bb}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[xError := fbFileLoader.bError;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+  </POU>
+</TcPlcObject>

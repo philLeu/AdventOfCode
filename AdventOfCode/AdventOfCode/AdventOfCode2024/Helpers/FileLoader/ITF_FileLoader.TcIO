@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="ITF_FileLoader" Id="{491051a8-0d9d-40f7-92cc-c208f00d851e}">
+    <Declaration><![CDATA[INTERFACE ITF_FileLoader
+]]></Declaration>
+    <Method Name="LoadFile" Id="{02a36c5a-8bc1-4b23-9219-c74bcdaeb8eb}">
+      <Declaration><![CDATA[METHOD LoadFile : STRING(Tc2_System.T_MaxString)
+VAR_INPUT
+END_VAR
+]]></Declaration>
+    </Method>
+    <Property Name="strNetId" Id="{8dcb3f8f-0b17-4342-9b04-a6abd6642127}">
+      <Declaration><![CDATA[PROPERTY strNetId : T_AmsNetId]]></Declaration>
+      <Get Name="Get" Id="{192776dd-55f9-4072-a36d-00cd848c9d0a}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{c149fbec-2582-4663-8fe0-df3791a1d04b}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="strPathName" Id="{dfe676cd-a332-45ff-8673-e64fcba3056b}">
+      <Declaration><![CDATA[PROPERTY strPathName : T_MaxString]]></Declaration>
+      <Get Name="Get" Id="{0ace3d99-6dc1-49bc-af34-bd672b6f540e}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{9f272a91-ac62-4aed-a90a-18fc72f0e4ac}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="timTimeout" Id="{44550da9-5d8b-4ab4-9948-74d98b75b405}">
+      <Declaration><![CDATA[PROPERTY timTimeout : TIME]]></Declaration>
+      <Get Name="Get" Id="{999659bc-b8c9-45d5-b2e8-38a664f7fedd}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{f2a60917-717e-48d3-8968-46476a9e2bd8}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="udiErrorId" Id="{7d429030-249b-4530-9fba-8d2e64b8d19c}">
+      <Declaration><![CDATA[PROPERTY udiErrorId : UDINT]]></Declaration>
+      <Get Name="Get" Id="{d736e9ff-ad14-4523-a0dc-3c068816c849}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="udiReadBytes" Id="{4d361592-f450-4d50-b317-e6ea29155e52}">
+      <Declaration><![CDATA[PROPERTY udiReadBytes : UDINT]]></Declaration>
+      <Get Name="Get" Id="{f4e6a953-702f-4ef0-9f72-ef4ee952b912}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="udiReadLen" Id="{c1710133-896f-44cf-8fd6-5f9fe2dd87d1}">
+      <Declaration><![CDATA[PROPERTY udiReadLen : UDINT]]></Declaration>
+      <Get Name="Get" Id="{231f89a4-d5f7-4e43-880c-7425d346b14c}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{a2d490c4-dea1-4737-9dd1-15406d6bf06c}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="xBusy" Id="{448f0bed-0382-4e41-b780-304526ed42e5}">
+      <Declaration><![CDATA[PROPERTY xBusy : BOOL]]></Declaration>
+      <Get Name="Get" Id="{2d946796-e1cd-4597-b967-6aa4e846cc9a}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="xError" Id="{3015d54e-6950-496c-ab9b-20c1104f2cd3}">
+      <Declaration><![CDATA[PROPERTY xError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{bd3c243f-1c0c-4922-8903-ecdf7effe36d}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+  </Itf>
+</TcPlcObject>

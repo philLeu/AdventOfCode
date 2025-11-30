@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Vector_UINT" Id="{9ebd4df8-923d-4828-965d-80c341fb6c0b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Vector_UINT IMPLEMENTS ITF_Vector
+VAR
+    auiVectorBuffer     : ARRAY[0..VECTOR_SIZE-1] OF UINT;  // Stores the value
+    axVectorBufferUsed  : ARRAY[0..VECTOR_SIZE-1] OF BOOL;  // Indicates of a vector space is used
+END_VAR
+
+VAR CONSTANT
+	VECTOR_SIZE: UINT := 100;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="Append" Id="{644ecf4e-c838-4c6d-bc51-b6da1d5fff1a}">
+      <Declaration><![CDATA[{attribute 'hasanytype'}
+/// Returns TRUE if the insertion was successfull.
+METHOD Append : BOOL
+VAR_INPUT
+	anyInput	: __SYSTEM.AnyType;	//< Input value
+END_VAR
+
+VAR
+    uiNextId    : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Append := FALSE;    // Give initial bad feedback
+
+// Check input type
+IF (anyInput.TypeClass <> __SYSTEM.TYPE_CLASS.TYPE_UINT) THEN
+    RETURN; // Wrong type
+END_IF
+
+uiNextId    := CheckForNextEmptyIndex();
+
+IF (uiNextId = DINT#-1) THEN
+    RETURN; // No space in buffer
+END_IF
+
+auiVectorBuffer[uiNextId]   := anyInput.pValue^;
+axVectorBufferUsed[uiNextId]:= TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CheckForNextEmptyIndex" Id="{c512a941-10f1-4056-b8d6-c73aacbc292c}">
+      <Declaration><![CDATA[METHOD PROTECTED CheckForNextEmptyIndex : DINT
+
+VAR
+    i : DINT := 0;  // Loop helper
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CheckForNextEmptyIndex := DINT#-1;
+
+FOR i := 0 TO (VECTOR_SIZE-1) DO
+    IF NOT axVectorBufferUsed[i] THEN
+        CheckForNextEmptyIndex := i;
+        RETURN;
+    END_IF 
+END_FOR]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Clear" Id="{00fdad10-395a-4ee5-a5ed-566275119e89}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Returns TRUE if all entries were deleted*)
+METHOD Clear : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetIndexUINT" Id="{e09ef40d-e799-4ee2-9e30-213ad0563ba4}">
+      <Declaration><![CDATA[(* Returns the value at the defined index.*)
+METHOD GetIndexUINT : UINT
+VAR_INPUT
+	(*< Target ID to be retrieved    *)
+	uiId	: UINT;
+END_VAR
+VAR_OUTPUT
+	(*< Returns TRUE if an error occured.*)
+	xError	: BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetIndexUINT := 0;
+xError := TRUE;
+
+IF (uiId < 0) OR (uiID >= VECTOR_SIZE) THEN
+    RETURN;
+END_IF
+
+GetIndexUINT    := auiVectorBuffer[uiId];
+xError      := FALSE;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
